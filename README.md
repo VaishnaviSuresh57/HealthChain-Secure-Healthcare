@@ -1,30 +1,58 @@
-# 🔐 HealthChain – Secure Healthcare Management System
+\# 🔐 HealthChain
+### Secure Blockchain-Based Healthcare Management System
 
-A blockchain-based healthcare application designed to protect medical records through encryption, digital signatures, and blockchain-based integrity verification.
+A blockchain-based healthcare application designed to protect medical records through encryption, digital signatures, role-based access control and blockchain-based integrity verification.
 
-## 🚀 Features
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask" alt="Flask">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Blockchain-2563EB?style=for-the-badge" alt="Blockchain">
+  <img src="https://img.shields.io/badge/Cryptography-008577?style=for-the-badge" alt="Cryptography">
+</p>
 
-- 🔑 **Secure Authentication** – Role-based access for patients, doctors, and administrators.
-- 🏥 **Patient Management** – Patients can manage their healthcare access permissions.
-- 👨‍⚕️ **Doctor Module** – Doctors can upload and access authorized medical records.
-- 🔒 **Data Encryption** – Protects sensitive healthcare information.
-- ✍️ **Digital Signatures** – Supports verification of record authenticity.
-- ⛓️ **Blockchain Integrity** – Uses a custom blockchain to maintain record integrity.
-- 📊 **Admin Dashboard** – Provides administrative access and monitoring.
-- 🔗 **Ethereum Integration** – Optional integration with Ganache for blockchain anchoring.
+---
 
-## 🛠️ Tech Stack
+## ✨ Features
+
+- 🔑 **Secure Authentication:** Role-based access for patients, doctors and administrators.
+- 🏥 **Patient Management:** Patients can manage healthcare access permissions.
+- 👨‍⚕️ **Doctor Module:** Doctors can upload and access authorized medical records.
+- 🔒 **Data Encryption:** Protects sensitive healthcare information using Fernet encryption.
+- ✍️ **Digital Signatures:** RSA-based verification of record authenticity.
+- ⛓️ **Blockchain Integrity:** Custom blockchain maintains medical record integrity.
+- 📊 **Admin Dashboard:** Administrative monitoring and blockchain exploration.
+- 🔗 **Ethereum Integration:** Optional integration with Ganache for blockchain anchoring.
+
+## 🛠️ Technology Stack
 
 | Component | Technology |
 |---|---|
 | Backend | Python, Flask |
 | Database | MySQL |
 | Blockchain | Custom Blockchain |
-| Encryption | Fernet |
+| Encryption | Fernet (AES) |
 | Digital Signatures | RSA |
 | Hashing | SHA-256 |
 | Smart Contract Testing | Ganache |
 | Frontend | HTML, CSS, JavaScript |
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User Authentication] --> B{User Role}
+    B --> C[Patient Module]
+    B --> D[Doctor Module]
+    B --> E[Admin Module]
+    C --> F[Access Permission Management]
+    D --> G[Medical Record Upload]
+    F --> G
+    G --> H[Encryption and Digital Signature]
+    H --> I[Custom Blockchain]
+    I --> J[Integrity Verification]
+    J --> K[Admin Dashboard]
+```
 
 ## 📁 Project Structure
 
@@ -42,55 +70,90 @@ HealthChain-Secure-Healthcare/
 └── README.md
 ```
 
-## ⚙️ Setup Instructions
+## 🚀 Installation and Setup
 
-### 1. Clone the repository
+### Prerequisites
+
+- Python 3.10+
+- MySQL Server
+- Git
+- Ganache (optional, for Ethereum integration)
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/VaishnaviSuresh57/HealthChain-Secure-Healthcare.git
 cd HealthChain-Secure-Healthcare
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate on Windows:
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure the database
+### 4. Configure the Database
 
 - Install and start MySQL.
-- Create the database named `healthchain` if your application does not create it automatically.
+- Create the database named `healthchain` if the application does not create it automatically.
 - Copy `.env.example` to `.env`.
-- Configure your database connection and required secret values in `.env`.
+- Configure database connection details and required secrets.
 
-**Never upload `.env`, encryption keys, or real patient records to GitHub.**
+**Important:** Never upload `.env`, encryption keys or real patient records to GitHub.
 
-### 5. Run the application
+### 5. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open your browser at:
+Open:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## 🔐 Security Considerations
+## 🔐 Security Implementation
+
+| Security Layer | Purpose |
+|---|---|
+| SHA-256 | Password hashing |
+| Fernet | Sensitive record encryption |
+| RSA | Digital signature generation and verification |
+| Blockchain | Record integrity verification |
+| Role-Based Access | Controlled access to healthcare records |
+
+## 🖥️ Application Screenshots
+
+### 🔐 Login Page
+
+![HealthChain Login](Login.png)
+
+### 🧑‍⚕️ Patient Dashboard
+
+![Patient Dashboard](patient_dashboard.png)
+
+### 👨‍⚕️ Doctor Dashboard
+
+![Doctor Dashboard](doctor_dashboard.png)
+
+### 📊 Admin Dashboard
+
+![Admin Dashboard](admin_dashboard.png)
+
+## 🔒 Security Considerations
 
 - Encrypt sensitive medical data.
 - Verify digital signatures and blockchain integrity.
@@ -98,30 +161,21 @@ http://127.0.0.1:5000
 - Keep secret keys and database credentials outside the public repository.
 - Use HTTPS and secure configuration for production deployment.
 
-## 📸 Screenshots
+## 🔮 Future Enhancements
 
-## 📸 Screenshots
-
-### 🔐 Login Page
-![HealthChain Login](Login.png)
-
-### 🧑‍⚕️ Patient Dashboard
-![Patient Dashboard](patient_dashboard.png)
-
-### 👨‍⚕️ Doctor Dashboard
-![Doctor Dashboard](doctor_dashboard.png)
-
-### 📊 Admin Dashboard
-![Admin Dashboard](admin_dashboard.png)
-
+- Improved blockchain interoperability.
+- Enhanced healthcare access auditing.
+- Cloud-based encrypted record storage.
+- Advanced identity and access management.
 
 ## 👩‍💻 Developed By
 
-**Vaishnavi S.**
+**Vaishnavi S**
 
-Computer Science and Engineering  
-HealthChain – Secure Healthcare Management System
+Computer Science and Engineering
 
 ---
 
-*Academic project focused on healthcare data security, access control, and blockchain-based integrity.*
+<p align="center">
+  <b>Securing Healthcare Through Blockchain and Cryptography 🔐</b>
+</p>
